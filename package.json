@@ -2,13 +2,18 @@
   "name": "stock-simulator",
   "private": true,
   "version": "0.1.0",
-  "description": "Paper-trading stock simulator with live market data and automated strategies",
-  "workspaces": ["server", "client"],
+  "description": "Paper-trading stock simulator with live market data and automated strategies (Python API, React UI)",
+  "workspaces": [
+    "client"
+  ],
   "scripts": {
-    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "setup": "npm install && npm run setup:server",
+    "setup:server": "cd server && python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'",
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm run dev -w client\"",
+    "dev:server": "cd server && .venv/bin/python -m stocksim --reload",
     "build": "npm run build -w client",
-    "start": "npm run start -w server",
-    "test": "npm test -w server"
+    "start": "cd server && .venv/bin/python -m stocksim",
+    "test": "cd server && .venv/bin/python -m pytest"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
