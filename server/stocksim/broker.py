@@ -5,7 +5,8 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 from . import events
 from .accounting import account_snapshot, apply_fill, margin_call_needed, round_qty

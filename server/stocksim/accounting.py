@@ -16,8 +16,9 @@ sent to the browser as JSON.
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Literal, Mapping
+from typing import Any, Literal
 
 from .errors import TradeError
 from .fmt import fixed, num

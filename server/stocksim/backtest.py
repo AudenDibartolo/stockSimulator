@@ -5,7 +5,8 @@ bar that triggered them."""
 from __future__ import annotations
 
 import math
-from typing import Any, Sequence, TypedDict
+from collections.abc import Sequence
+from typing import Any, TypedDict
 
 from .accounting import account_snapshot, apply_fill, margin_call_needed, new_portfolio_state, round_money
 from .errors import BadRequest, TradeError

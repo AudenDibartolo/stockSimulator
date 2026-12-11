@@ -6,9 +6,9 @@ import pytest
 
 from stocksim.accounting import account_snapshot, apply_fill, margin_call_needed, new_portfolio_state
 from stocksim.backtest import run_backtest
-from stocksim.orders import is_triggered
 from stocksim.errors import BadRequest, TradeError
 from stocksim.indicators import Indicators, highest_before, return_stdev, rsi, sma
+from stocksim.orders import is_triggered
 from stocksim.rules.engine import Account, check_safety_exits, evaluate_condition, evaluate_symbol, size_action
 from stocksim.rules.metrics import EvalContext
 from stocksim.rules.templates import TEMPLATES, legacy_bot_to_config

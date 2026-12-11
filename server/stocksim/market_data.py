@@ -175,7 +175,7 @@ async def get_quotes(symbols: Iterable[str]) -> dict[str, dict[str, Any]]:
     """Quotes for every symbol that could be fetched; failures are left out."""
     unique = list(dict.fromkeys(normalize_symbol(s) for s in symbols))
     results = await asyncio.gather(*(get_quote(s) for s in unique), return_exceptions=True)
-    return {s: r for s, r in zip(unique, results) if isinstance(r, dict)}
+    return {s: r for s, r in zip(unique, results, strict=True) if isinstance(r, dict)}
 
 
 # Valid Yahoo range/interval combinations used by the chart.
